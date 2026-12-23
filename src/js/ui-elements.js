@@ -281,7 +281,14 @@ export const createModal = async () => {
   modal.setAttribute("data-removeonclose", "true");
   setCssProperties(modal, {
     animation: "160ms ease-out 0s 1 normal both running scaleup",
-    margin: "0 auto",
+    // Jellyfin 12.4's .formDialog sets position: relative, which overrides
+    // the fixed position from .dialogContainer.
+    position: "fixed",
+    top: "0",
+    right: "0",
+    bottom: "0",
+    left: "0",
+    margin: "auto",
   });
   modal.id = `${props.prefix}-modal`;
 
